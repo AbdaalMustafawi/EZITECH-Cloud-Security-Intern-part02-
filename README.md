@@ -1,4 +1,4 @@
-## Task 1: Set Up Local Storage and Load Sample Delivery Data
+## Set Up Local Storage and Load Sample Delivery Data
 
 ### 1. Overview
 In this task, I configured local S3 storage using LocalStack and created two S3 buckets to organize delivery records and audit logs. I also generated fictional sample delivery data and uploaded it to the appropriate bucket.
