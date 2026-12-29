@@ -17,13 +17,13 @@ ENDPOINT = "http://localhost:4566"
 # Creating and starting LocalStack
 print("Creating and starting LocalStack...")
 
-
 subprocess.run([
     "docker", "run", "-d",
     "--name", CONTAINER_NAME,
     "-p", "127.0.0.1:4566:4566",
     "-e", "LOCALSTACK_AUTH_TOKEN",
-    "-v", "localstack/localstack",
+    "-e", "PERSISTENCE=1",
+    "-v", "localstack-data:/var/lib/localstack",
     IMAGE
 ], check=True)
 
