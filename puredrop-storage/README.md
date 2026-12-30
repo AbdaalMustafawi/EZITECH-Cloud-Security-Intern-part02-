@@ -42,7 +42,7 @@ The audit log documents:
 - Creation of the `delivery-records` bucket.
 - Creation of the `audit-logs` bucket.
 - Successful upload of the CSV file to the `delivery-records` bucket.
-- Successful upload of the Audit Log file to the `audit-logs` bucket.
+- Successful uploaded activities in the `audit-logs` bucket with the help of setup_storage.py.
 
 ### 6. Final Outcome
 Successfully completed the local S3 storage setup using LocalStack.
