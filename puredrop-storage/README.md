@@ -5,7 +5,6 @@ In this task, I configured local S3 storage using LocalStack and created two S3 
 
 All delivery records generated for this task are fictional and are not associated with any real-world individuals, customers, or deliveries.
 
-##### Note: "docker compose up -d" command needs to be run before the setup_storage.py ( dockercompose.yml is inside of puredrop-storage folder)
 
 ### 2. Generate Sample Delivery Data
 I created a separate Python script named `delivery_records.py` to generate fictional delivery records.
@@ -16,6 +15,9 @@ The script generates sample delivery information and saves it in a CSV file name
 
 
 ### 3. S3 Bucket Creation
+
+##### Note: "docker compose up -d" command needs to be run before the setup_storage.py ( dockercompose.yml is inside of puredrop-storage folder)
+
 I created two S3 buckets using the Python script `setup_storage.py`.
 
 The buckets are:
