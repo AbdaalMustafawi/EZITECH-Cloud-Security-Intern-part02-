@@ -5,7 +5,17 @@ In this task, I configured local S3 storage using LocalStack and created two S3 
 
 All delivery records generated for this task are fictional and are not associated with any real-world individuals, customers, or deliveries.
 
-### 2. S3 Bucket Creation
+##### Note: "docker compose up -d" command needs to be run before the setup_storage.py ( dockercompose.yml is inside of puredrop-storage folder)
+
+### 2. Generate Sample Delivery Data
+I created a separate Python script named `delivery_records.py` to generate fictional delivery records.
+
+The script generates sample delivery information and saves it in a CSV file named:
+
+`delivery_records.csv`
+
+
+### 3. S3 Bucket Creation
 I created two S3 buckets using the Python script `setup_storage.py`.
 
 The buckets are:
@@ -13,15 +23,9 @@ The buckets are:
 - **delivery-records:** Used to store sample delivery records in CSV format.
 - **audit-logs:** Used to store audit logs documenting the storage setup and related activities.
 
-### 3. Generate Sample Delivery Data
-I created a separate Python script named `delivery_records.py` to generate fictional delivery records.
-
-The script generates sample delivery information and saves it in a CSV file named:
-
-`delivery_records.csv`
 
 ### 4. Upload Sample Data to S3
-After generating the CSV file, I uploaded it to the `delivery-records` bucket using the Python script.
+After generating the CSV file (manually) and creating bukets, I uploaded it to the `delivery-records` bucket using setup_storage.py.
 
 The uploaded file is:
 
@@ -41,17 +45,16 @@ The audit log documents:
 ### 6. Final Outcome
 Successfully completed the local S3 storage setup using LocalStack.
 
+- Generated fictional delivery records using Python.
 - Created two S3 buckets.
 
 <img width="839" height="320" alt="image" src="https://github.com/user-attachments/assets/b1f0ab31-d766-4722-b050-a782f924cd39" />
 
-- Generated fictional delivery records using Python.
-- Saved the generated data in CSV format.
-- Uploaded the CSV file to the `delivery-records` bucket.
+- Uploaded the CSV file to the `delivery-records` bucket with the help of setup_storage.py.
 
 <img width="843" height="273" alt="image" src="https://github.com/user-attachments/assets/c3319c0a-c90a-4a6a-9b30-15cf7bf68807" />
 
-- Maintained an audit log of the setup and upload activities in the `audit-logs` bucket.
+- Maintained an audit log of the setup and upload activities in the `audit-logs` bucket with the help of setup_storage.py.
 
 <img width="839" height="267" alt="image" src="https://github.com/user-attachments/assets/2367cec5-f139-49df-9150-2745e0eff675" />
 
