@@ -1,6 +1,3 @@
-import subprocess
-import time
-import requests
 import boto3
 from datetime import datetime
 
@@ -9,47 +6,6 @@ BUCKETS = [
     "delivery-records",
     "audit-logs"
 ]
-
-CONTAINER_NAME = "PureDrop"
-IMAGE = "localstack/localstack:2026.11.1"
-ENDPOINT = "http://localhost:4566"
-
-# Creating and starting LocalStack
-print("Creating and starting LocalStack...")
-
-subprocess.run([
-    "docker", "run", "-d",
-    "--name", CONTAINER_NAME,
-    "-p", "127.0.0.1:4566:4566",
-    "-e", "LOCALSTACK_AUTH_TOKEN",
-    "-e", "PERSISTENCE=1",
-    "-v", "localstack-data:/var/lib/localstack",
-    IMAGE
-], check=True)
-
-# Wait for LocalStack to become healthy
-print("Waiting for LocalStack to become ready...")
-
-
-for attempt in range(15):  
-    try:
-        response = requests.get(
-            f"{ENDPOINT}/_localstack/health",
-            timeout=10
-        )
-
-        if response.status_code == 200:
-            print("LocalStack is running and ready!")
-            break
-
-    except requests.RequestException:
-        pass
-
-    time.sleep(2)
-
-else:
-    raise RuntimeError("LocalStack did not become ready.")
-
 
 # Connect to LocalStack S3
 s3 = boto3.client(
