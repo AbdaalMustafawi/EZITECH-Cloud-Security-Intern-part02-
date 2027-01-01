@@ -26,6 +26,10 @@ Above command needs to be run before the setup_storage.py ( dockercompose.yml is
 
 I created two S3 buckets using the Python script `setup_storage.py`.
 
+``` 
+python .\setup_storage.py
+```
+
 The buckets are:
 
 - **delivery-records:** Used to store sample delivery records in CSV format.
@@ -33,7 +37,7 @@ The buckets are:
 
 
 ### 4. Upload Sample Data to S3
-After generating the CSV file (manually) and creating bukets, I uploaded it to the `delivery-records` bucket using setup_storage.py.
+After generating the CSV file (manually) and creating bukets, 'delivery_records.csv' was uploaded to the `delivery-records` bucket using setup_storage.py.
 
 The uploaded file is:
 
@@ -41,7 +45,7 @@ The uploaded file is:
 
 
 ### 5. Audit Logging
-I also configured the `audit-logs` bucket to maintain a record of the activities performed during this task.
+"setup_storage.py" also configured the `audit-logs` bucket to maintain a record of the activities performed during this task.
 
 The audit log documents:
 
@@ -51,6 +55,9 @@ The audit log documents:
 - Successful uploaded activities in the `audit-logs` bucket with the help of setup_storage.py.
 
 ### 6. Final Outcome
+
+<img width="845" height="101" alt="image" src="https://github.com/user-attachments/assets/f28e6078-bba6-42c9-a4fa-d7d9e3f8dd6b" />
+
 Successfully completed the local S3 storage setup using LocalStack.
 
 - Generated fictional delivery records using Python.
