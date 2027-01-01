@@ -7,18 +7,28 @@ All delivery records generated for this task are fictional and are not associate
 
 
 ### 2. Generate Sample Delivery Data
-I created a separate Python script named `delivery_records.py` to generate fictional delivery records.
+I created a separate Python script named `delivery_records.py` to generate fictional delivery records.(It must be run before `setup_storage.py`)
 
 The script generates sample delivery information and saves it in a CSV file named:
 
 `delivery_records.csv`
 
+### 3. Created and Started PureDrop Countainer.
+
+``` 
+docker compose -f puredrop-storage\dockercompose.yaml config
+```
+Above command needs to be run before the setup_storage.py ( dockercompose.yml is inside of puredrop-storage folder)
+
+<img width="847" height="323" alt="image" src="https://github.com/user-attachments/assets/f18c8c9b-c2d0-4ebe-a2f6-30dc68d599bd" />
 
 ### 3. S3 Bucket Creation
 
-##### Note: "docker compose up -d" command needs to be run before the setup_storage.py ( dockercompose.yml is inside of puredrop-storage folder)
-
 I created two S3 buckets using the Python script `setup_storage.py`.
+
+``` 
+python .\setup_storage.py
+```
 
 The buckets are:
 
@@ -27,7 +37,7 @@ The buckets are:
 
 
 ### 4. Upload Sample Data to S3
-After generating the CSV file (manually) and creating bukets, I uploaded it to the `delivery-records` bucket using setup_storage.py.
+After generating the CSV file (manually) and creating bukets, 'delivery_records.csv' was uploaded to the `delivery-records` bucket by the Python script setup_storage.py.
 
 The uploaded file is:
 
@@ -35,7 +45,7 @@ The uploaded file is:
 
 
 ### 5. Audit Logging
-I also configured the `audit-logs` bucket to maintain a record of the activities performed during this task.
+"setup_storage.py" also configured the `audit-logs` bucket to maintain a record of the activities performed during this task.
 
 The audit log documents:
 
@@ -45,6 +55,9 @@ The audit log documents:
 - Successful uploaded activities in the `audit-logs` bucket with the help of setup_storage.py.
 
 ### 6. Final Outcome
+
+<img width="845" height="101" alt="image" src="https://github.com/user-attachments/assets/f28e6078-bba6-42c9-a4fa-d7d9e3f8dd6b" />
+
 Successfully completed the local S3 storage setup using LocalStack.
 
 - Generated fictional delivery records using Python.
@@ -62,5 +75,4 @@ Successfully completed the local S3 storage setup using LocalStack.
 
 
 **Result:** The local S3 storage environment is ready with sample delivery data and a separate bucket for audit logging.
-
 
