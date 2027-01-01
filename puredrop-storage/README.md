@@ -37,7 +37,7 @@ The buckets are:
 
 
 ### 4. Upload Sample Data to S3
-After generating the CSV file (manually) and creating bukets, 'delivery_records.csv' was uploaded to the `delivery-records` bucket using setup_storage.py.
+After generating the CSV file (manually) and creating bukets, 'delivery_records.csv' was uploaded to the `delivery-records` bucket by the Python script setup_storage.py.
 
 The uploaded file is:
 
