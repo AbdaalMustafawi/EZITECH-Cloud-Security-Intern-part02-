@@ -7,7 +7,7 @@ All delivery records generated for this task are fictional and are not associate
 
 
 ### 2. Generate Sample Delivery Data
-I created a separate Python script named `delivery_records.py` to generate fictional delivery records.
+I created a separate Python script named `delivery_records.py` to generate fictional delivery records.(It must be run before `setup_storage.py`)
 
 The script generates sample delivery information and saves it in a CSV file named:
 
