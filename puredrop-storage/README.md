@@ -13,10 +13,12 @@ The script generates sample delivery information and saves it in a CSV file name
 
 `delivery_records.csv`
 
+### 3. Created and Started PureDrop Countainer.
+"docker compose -f puredrop-storage\dockercompose.yaml config" command needs to be run before the setup_storage.py ( dockercompose.yml is inside of puredrop-storage folder)
+
+<img width="847" height="323" alt="image" src="https://github.com/user-attachments/assets/f18c8c9b-c2d0-4ebe-a2f6-30dc68d599bd" />
 
 ### 3. S3 Bucket Creation
-
-##### Note: "docker compose up -d" command needs to be run before the setup_storage.py ( dockercompose.yml is inside of puredrop-storage folder)
 
 I created two S3 buckets using the Python script `setup_storage.py`.
 
